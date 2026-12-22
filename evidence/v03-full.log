@@ -1,0 +1,48 @@
+Python 3.12.3
+g++ (Ubuntu 14.2.0-4ubuntu2~24.04.2) 14.2.0
+test_boundaries_and_source_locations (__main__.LibraryTests.test_boundaries_and_source_locations) ... ok
+test_cli_relocates_package (__main__.LibraryTests.test_cli_relocates_package) ... ok
+test_composed_effects (__main__.LibraryTests.test_composed_effects) ... ok
+test_diamond_and_nominal_records (__main__.LibraryTests.test_diamond_and_nominal_records) ... ok
+test_graph_errors_and_invalidation (__main__.LibraryTests.test_graph_errors_and_invalidation) ... ok
+test_instances_and_local_scope (__main__.LibraryTests.test_instances_and_local_scope) ... ok
+test_nearest_manifest (__main__.LibraryTests.test_nearest_manifest) ... ok
+test_numeric_components (__main__.LibraryTests.test_numeric_components) ... ok
+test_rollback_history (__main__.LibraryTests.test_rollback_history) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 6.043s
+
+OK
+rejections: 15 seed: 85301
+shortest_path 100 OK
+string_z 80 OK
+ranges 25 OK
+convolution 60 OK
+temporal 60 OK
+laws 2 OK
+windows 37 OK
+witnesses 130 OK
+queues 40 OK
+core 1 OK
+total 535 check False reference False
+rejections: 15 seed: 85301
+shortest_path 100 OK
+string_z 80 OK
+ranges 25 OK
+convolution 60 OK
+temporal 60 OK
+laws 3 OK
+windows 37 OK
+witnesses 130 OK
+queues 40 OK
+core 2 OK
+total 537 check True reference False
+rejections: 15 seed: 85301
+convolution 60 OK
+windows 37 OK
+total 97 check False reference True
+OK seed=12022 check=False rejected=15 runs=643
+{'knapsack': 120, 'knapsack_ref': 120, 'unbounded': 120, 'dfs': 80, 'fhq': 80, 'neighbor': 60, 'neighbor_ref': 60, 'butterfly': 1, 'schedule': 1, 'schedule_ref': 1} butterfly triples=1000, schedule cases=1024
+OK seed=12022 check=True rejected=15 runs=643
+{'knapsack': 120, 'knapsack_ref': 120, 'unbounded': 120, 'dfs': 80, 'fhq': 80, 'neighbor': 60, 'neighbor_ref': 60, 'butterfly': 1, 'schedule': 1, 'schedule_ref': 1} butterfly triples=1000, schedule cases=1024

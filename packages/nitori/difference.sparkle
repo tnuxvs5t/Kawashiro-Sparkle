@@ -1,0 +1,21 @@
+import .fenwick as fw
+
+# Store the difference sequence in another ordinary component.
+pub component RangeAdd[T](values: T[]):
+    let n = len(values)
+    var diff = copy(values)
+    for i in rev 1 ..< n:
+        diff[i] -= diff[i-1]
+    var changes = fw.Fenwick(diff)
+
+    pub fn add(left: int, right: int, delta: T) writes changes:
+        require 0 <= left and left <= right and right <= n
+        if left == right:
+            return
+        changes.add(left, delta)
+        if right < n:
+            changes.add(right, T(0)-delta)
+
+    pub fn get(index: int) -> T:
+        require 0 <= index and index < n
+        return changes.prefix(index+1)

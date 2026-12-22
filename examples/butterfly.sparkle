@@ -1,0 +1,8 @@
+# 只演示 NTT 中一个蝶形，不对传入的 w 作单位根假设。
+type F = mod(998244353)
+read q
+repeat q:
+    read a: i64, b: i64, w: i64
+    let x = F(a)
+    let y = F(b) * F(w)
+    print x + y, x - y

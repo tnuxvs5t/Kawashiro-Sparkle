@@ -1,0 +1,18 @@
+# Library Checker / Point Set Range Composite. Left is applied first.
+import nitori.segment as ds
+import contest.affine as af
+
+read n, q
+var a = vec(af.Map)
+repeat n:
+    read u: af.F, v: af.F
+    a.push(af.Map(u, v))
+var tree = ds.Seg(a, af.identity(), af.join)
+repeat q:
+    read op
+    if op == 0:
+        read p, c: af.F, d: af.F
+        tree.set(p, af.Map(c, d))
+    else:
+        read l, r, x: af.F
+        print af.evalAt(tree.fold(l, r), x)

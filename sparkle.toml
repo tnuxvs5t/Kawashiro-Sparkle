@@ -1,0 +1,4 @@
+# All compiler inputs are local. Paths are relative to this file.
+[libraries]
+nitori = "packages/nitori"
+contest = "problems/shared"

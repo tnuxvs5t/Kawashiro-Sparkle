@@ -1,0 +1,7 @@
+# A complete tree uses leaves [base, 2*base). Slot zero is unused.
+pub fn capacity(length: int) -> int:
+    require 0 <= length and length <= (1 << 29)
+    var result = 1
+    while result < length:
+        result *= 2
+    return result

@@ -1,0 +1,36 @@
+# Library Checker / Shortest Path. Unreachable vertices have distance -1.
+read n, m, s, t
+var g = rows(n, (int, int))
+repeat m:
+    read a, b, w
+    g[a].push((b, w))
+
+var d = array(n, i64(-1))
+var prev = array(n, -1)
+var q = minheap(i64, int)
+d[s] = 0
+q.push((0, s))
+while len(q) > 0:
+    let (du, u) = q.pop()
+    if du != d[u]:
+        continue
+    if u == t:
+        break
+    for (v, cost) in g[u]:
+        let cand = du + cost
+        if d[v] < 0 or cand < d[v]:
+            d[v] = cand
+            prev[v] = u
+            q.push((cand, v))
+
+if d[t] < 0:
+    print -1
+else:
+    var path = vec(int)
+    var x = t
+    while x != s:
+        path.push(x)
+        x = prev[x]
+    print d[t], len(path)
+    for v in rev path:
+        print prev[v], v

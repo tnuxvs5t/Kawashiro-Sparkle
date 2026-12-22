@@ -1,0 +1,48 @@
+# n vertices, t time points, m edges (u,v,l,r), q questions (time,u,v).
+# Intervals are [l,r). Answer in original query order, not in DFS order.
+import nitori.layout
+import nitori.dsu
+
+read n, times, m, q
+let base = layout.capacity(times)
+var edges = rows(base * 2, (int, int))
+repeat m:
+    read u, v, left, right
+    var l = base + left
+    var r = base + right
+    while l < r:
+        if (l & 1) != 0:
+            edges[l].push((u, v))
+            l += 1
+        if (r & 1) != 0:
+            r -= 1
+            edges[r].push((u, v))
+        l = l >> 1
+        r = r >> 1
+
+record Query:
+    id: int
+    x: int
+    y: int
+var questions = rows(base, Query)
+for i in 0 ..< q:
+    read when, x, y
+    questions[when].push(Query(i, x, y))
+
+var sets = dsu.Rollback(n)
+var ans = array(q, false)
+
+fn visit(h: int) writes sets, ans:
+    let mark = sets.time()
+    for (a, b) in edges[h]:
+        sets.merge(a, b)
+    if h >= base:
+        for item in questions[h-base]:
+            ans[item.id] = sets.same(item.x, item.y)
+    else:
+        visit(h*2)
+        visit(h*2+1)
+    sets.rollback(mark)
+
+visit(1)
+print ans

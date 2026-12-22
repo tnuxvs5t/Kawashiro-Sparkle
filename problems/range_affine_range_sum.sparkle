@@ -1,0 +1,14 @@
+# Library Checker / Range Affine Range Sum
+import nitori.lazy as ds
+import contest.affine as af
+
+read n, q
+read a[n]: af.F
+var tree = ds.Lazy(a, af.F(0), af.plus, af.identity(), af.act, af.compose)
+repeat q:
+    read op, l, r
+    if op == 0:
+        read b: af.F, c: af.F
+        tree.apply(l, r, af.Map(b, c))
+    else:
+        print tree.fold(l, r)

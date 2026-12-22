@@ -1,0 +1,8 @@
+3.12.3 g++ (Ubuntu 14.2.0-4ubuntu2~24.04.2) 14.2.0
+queue_operate_all_composite nonspace input chars: [223, 626] cpp bytes: 6609
+  sparkle ms [39.24, 38.25, 39.73] median_ms 39.24 max_KiB 5792 OK
+  cpp ms [39.12, 40.56, 39.06] median_ms 39.12 max_KiB 5756 OK
+point_set_range_composite nonspace input chars: [269] cpp bytes: 9228
+  sparkle ms [136.69, 131.45, 128.02] median_ms 131.45 max_KiB 15408 OK
+range_affine_range_sum nonspace input chars: [225] cpp bytes: 12923
+  sparkle ms [402.74, 421.64, 374.17] median_ms 402.74 max_KiB 13456 OK

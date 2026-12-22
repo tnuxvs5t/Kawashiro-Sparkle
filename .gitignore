@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Local builds and the outputs used in the quick start
+/build/
+/main
+/main.cpp
+/knapsack
+/knapsack.cpp
+/unbounded
+/unbounded.cpp
+/ref.cpp
+/fast.cpp
+a.out
+*.o
+*.out
+*.exe
+*.dSYM/
+*.log
+!evidence/*.log
+
+# Local configuration
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea/
+.vscode/

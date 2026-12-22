@@ -1,0 +1,61 @@
+# Library Checker / Convolution. 998244353 = 119 * 2^23 + 1.
+type F = mod(998244353)
+let phi = 998244352
+fn power(x: F, exp: int) -> F:
+    var a = x
+    var e = exp
+    var r = F(1)
+    while e > 0:
+        if (e & 1) != 0:
+            r *= a
+        a *= a
+        e = e >> 1
+    return r
+
+fn ntt(a: F[], inverse: bool) writes a:
+    let n = len(a)
+    var j = 0
+    for i in 1 ..< n:
+        var bit = n >> 1
+        while (j & bit) != 0:
+            j ^= bit
+            bit = bit >> 1
+        j ^= bit
+        if i < j:
+            let tmp = a[i]
+            a[i] = a[j]
+            a[j] = tmp
+    var width = 2
+    while width <= n:
+        let half = width >> 1
+        let exp = phi // width
+        let root = power(F(3), phi-exp if inverse else exp)
+        var start = 0
+        while start < n:
+            var w = F(1)
+            for i in start ..< start+half:
+                let x = a[i]
+                let y = a[i+half] * w
+                a[i] = x + y
+                a[i+half] = x - y
+                w *= root
+            start += width
+        width *= 2
+    if inverse:
+        let scale = power(F(n), phi-1)
+        step a[i in 0 ..< n] = a[i] * scale
+
+read n, m
+read var a[n]: F, b[m]: F
+let out = n+m-1
+var size = 1
+while size < out:
+    size *= 2
+a.resize(size, F(0))
+b.resize(size, F(0))
+ntt(edit(a), false)
+ntt(edit(b), false)
+step a[i in 0 ..< size] = a[i] * b[i]
+ntt(edit(a), true)
+a.resize(out, F(0))
+print a

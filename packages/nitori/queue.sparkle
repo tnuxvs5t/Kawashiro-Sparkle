@@ -1,0 +1,21 @@
+# Ordered monoid queue. front[0] is a permanent identity sentinel.
+pub component FoldQueue[T](unit: T, join: fn(T, T) -> T):
+    var front = array(1, unit)
+    var back = vec(T)
+    var suffix = unit
+
+    pub fn size() -> int = len(front)-1 + len(back)
+    pub fn fold() -> T = join(front[len(front)-1], suffix)
+
+    pub fn push(value: T) writes back, suffix:
+        back.push(value)
+        suffix = join(suffix, value)
+
+    pub fn pop() writes front, back, suffix:
+        require size() > 0
+        if len(front) == 1:
+            while len(back) > 0:
+                let x = back.pop()
+                front.push(join(x, front[len(front)-1]))
+            suffix = unit
+        front.pop()

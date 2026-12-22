@@ -1,0 +1,16 @@
+# 有向图，顶点 0 ..< n。按输入顺序，从 0 开始输出 DFS 先序。
+read n, m
+require n > 0
+var g = rows(n, int)
+repeat m:
+    read u, v
+    g[u].push(v)
+
+var seen = array(n, false)
+fn dfs(u: int) writes seen, io:
+    seen[u] = true
+    print u
+    for v in g[u] where not seen[v]:
+        dfs(v)
+
+dfs(0)

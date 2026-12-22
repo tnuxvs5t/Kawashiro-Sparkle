@@ -1,0 +1,14 @@
+# A problem-specific policy module shared across three solutions.
+pub type F = mod(998244353)
+pub record Map:
+    a: F
+    b: F
+
+pub fn identity() -> Map = Map(F(1), F(0))
+pub fn evalAt(f: Map, x: F) -> F = f.a*x + f.b
+pub fn compose(newer: Map, older: Map) -> Map:
+    return Map(newer.a*older.a, newer.a*older.b + newer.b)
+pub fn join(left: Map, right: Map) -> Map = compose(right, left)
+
+pub fn plus(x: F, y: F) -> F = x+y
+pub fn act(f: Map, sum: F, width: int) -> F = f.a*sum + f.b*F(width)

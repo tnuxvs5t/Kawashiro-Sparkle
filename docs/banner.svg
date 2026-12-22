@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title description">
+  <title id="title">Kawashiro Sparkle</title>
+  <desc id="description">A four-point star over a river of contour lines. A competitive programming language targeting C++23.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="0.45">
+      <stop stop-color="#0c1428"/>
+      <stop offset="0.61" stop-color="#0d233e"/>
+      <stop offset="1" stop-color="#072c3b"/>
+    </linearGradient>
+    <radialGradient id="aura">
+      <stop stop-color="#39ffdd" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#108ab6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ice" x1="0.1" y1="0.1" x2="0.9" y2="0.95">
+      <stop stop-color="#f3fffa"/>
+      <stop offset=".6" stop-color="#6fffe1"/>
+      <stop offset="1" stop-color="#55baf8"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#729bff" stop-opacity=".1"/>
+      <stop offset=".5" stop-color="#6abaff" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#56ffc9" stop-opacity=".9"/>
+    </linearGradient>
+    <path id="river" d="M-30 269 C200 167 369 404 660 263 S975 254 1240 51" fill="none" stroke="url(#ink)" stroke-width="1.4"/>
+    <path id="star" d="M0 -100 C7 -27 20 -9 83 0 C20 9 7 27 0 100 C-7 27 -20 9 -83 0 C-20 -9 -7 -27 0 -100Z"/>
+    <clipPath id="panel"><rect width="1200" height="300" rx="22"/></clipPath>
+  </defs>
+  <g clip-path="url(#panel)">
+    <rect width="1200" height="300" fill="url(#sky)"/>
+    <circle cx="969" cy="147" r="268" fill="url(#aura)"/>
+    <g opacity=".68">
+      <use xlink:href="#river"/>
+      <use xlink:href="#river" transform="translate(0 6) rotate(.4 640 248)"/>
+      <use xlink:href="#river" transform="translate(0 12) rotate(.8 640 248)"/>
+      <use xlink:href="#river" transform="translate(0 18) rotate(1.2 640 248)"/>
+      <use xlink:href="#river" transform="translate(0 24) rotate(1.6 640 248)"/>
+      <use xlink:href="#river" transform="translate(0 30) rotate(2 640 248)"/>
+      <use xlink:href="#river" transform="translate(0 36) rotate(2.4 640 248)"/>
+      <use xlink:href="#river" transform="translate(0 42) rotate(2.8 640 248)"/>
+      <use xlink:href="#river" transform="translate(0 48) rotate(3.2 640 248)"/>
+      <use xlink:href="#river" transform="translate(0 54) rotate(3.6 640 248)"/>
+      <use xlink:href="#river" transform="translate(0 60) rotate(4 640 248)"/>
+      <use xlink:href="#river" transform="translate(0 66) rotate(4.4 640 248)"/>
+      <use xlink:href="#river" transform="translate(0 72) rotate(4.8 640 248)"/>
+    </g>
+    <g transform="translate(974 145)">
+      <circle r="116" stroke="#b4fff0" stroke-width="1" stroke-opacity=".22" stroke-dasharray="2 7" fill="none"/>
+      <ellipse rx="184" ry="52" transform="rotate(-27)" stroke="#b4fff0" stroke-width="1.2" stroke-opacity=".58" fill="none"/>
+      <use xlink:href="#star" fill="url(#ice)"/>
+      <use xlink:href="#star" transform="translate(85 -59) scale(.23)" fill="#ffebaa"/>
+      <use xlink:href="#star" transform="translate(-98 31) scale(.14)" fill="#a4d9ff"/>
+      <use xlink:href="#star" transform="translate(-144 -84) scale(.075)" fill="#fff"/>
+      <circle cx="-164" cy="83.5" r="4" fill="#ffebaa"/>
+      <circle cx="164" cy="-83.5" r="3" fill="#b2fff4"/>
+    </g>
+    <g font-family="Arial, Helvetica, sans-serif">
+      <text x="64" y="74" fill="#84ebd8" font-size="17" font-weight="bold" letter-spacing="4">COMPETITIVE PROGRAMMING</text>
+      <text x="60" y="158" fill="#f4f9ff" font-size="76" font-weight="bold" letter-spacing="-3">Kawashiro <tspan fill="#71f4d5">Sparkle</tspan></text>
+      <text x="65" y="208" fill="#bed5ea" font-size="26">Write the recurrence. Inspect the loop.</text>
+    </g>
+  </g>
+</svg>

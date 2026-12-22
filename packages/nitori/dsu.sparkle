@@ -1,0 +1,39 @@
+# Union by size, no path compression. Time is a depth in this history, not an ID.
+pub component Rollback(n: int):
+    require n >= 0
+    var parent = array(n, -1)
+    var history = vec((int, int))
+
+    pub fn find(vertex: int) -> int:
+        require 0 <= vertex and vertex < n
+        var u = vertex
+        while parent[u] >= 0:
+            u = parent[u]
+        return u
+
+    pub fn same(a: int, b: int) -> bool = find(a) == find(b)
+    pub fn size(u: int) -> int = -parent[find(u)]
+    pub fn time() -> int = len(history)
+
+    pub fn merge(a: int, b: int) -> bool writes parent, history:
+        let u = find(a)
+        let v = find(b)
+        if u == v:
+            return false
+        let x = u if parent[u] <= parent[v] else v
+        let y = v if x == u else u
+        history.push((y, parent[y]))
+        parent[x] += parent[y]
+        parent[y] = x
+        return true
+
+    pub fn undo() writes parent, history:
+        require time() > 0
+        let (child, old) = history.pop()
+        parent[parent[child]] -= old
+        parent[child] = old
+
+    pub fn rollback(target: int) writes parent, history:
+        require 0 <= target and target <= time()
+        while time() > target:
+            undo()

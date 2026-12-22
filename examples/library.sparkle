@@ -1,0 +1,10 @@
+import nitori.fenwick as fw
+import nitori.difference as diff
+
+read n, a[n]: i64
+require n > 0
+var points = fw.Fenwick(a)
+var ranges = diff.RangeAdd(a)
+points.add(0, 7)
+ranges.add(0, n, 10)
+print points.fold(0, n), ranges.get(0), a[0]

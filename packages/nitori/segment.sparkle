@@ -1,0 +1,40 @@
+import .layout
+
+# join(left, right) is associative, not necessarily commutative.
+pub component Seg[T](values: T[], unit: T, join: fn(T, T) -> T):
+    let n = len(values)
+    let base = layout.capacity(n)
+    var data = array(2*base, unit)
+    for i in 0 ..< n:
+        data[base+i] = values[i]
+    for h in rev 1 ..< base:
+        data[h] = join(data[2*h], data[2*h+1])
+
+    pub fn get(i: int) -> T:
+        require 0 <= i and i < n
+        return data[base+i]
+
+    pub fn set(i: int, value: T) writes data:
+        require 0 <= i and i < n
+        var h = base+i
+        data[h] = value
+        while h > 1:
+            h = h >> 1
+            data[h] = join(data[2*h], data[2*h+1])
+
+    pub fn fold(left: int, right: int) -> T:
+        require 0 <= left and left <= right and right <= n
+        var l = left+base
+        var r = right+base
+        var pre = unit
+        var suf = unit
+        while l < r:
+            if (l & 1) != 0:
+                pre = join(pre, data[l])
+                l += 1
+            if (r & 1) != 0:
+                r -= 1
+                suf = join(data[r], suf)
+            l = l >> 1
+            r = r >> 1
+        return join(pre, suf)

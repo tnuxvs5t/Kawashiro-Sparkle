@@ -1,0 +1,11 @@
+# Start at s on a line of n vertices. At each tick move one step left or right.
+# Two zero sentinels stay untouched. At most one pending result.
+type F = mod(998244353)
+read n, ticks, s
+require n > 0 and 0 <= s and s < n
+var ways = array(n+2, F(0))
+ways[s+1] = F(1)
+repeat ticks:
+    step[1] ways[i in 1 ..< n+1] = ways[i-1] + ways[i+1]
+for i in 1 ..< n+1:
+    print ways[i]

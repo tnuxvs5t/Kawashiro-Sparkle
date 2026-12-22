@@ -1,0 +1,36 @@
+# 按顺序插入，优先级越大越靠上，平局左侧优先。节点 0 为空。
+record Node:
+    l: int
+    r: int
+    size: int
+    priority: int
+
+read n
+require n >= 0
+var t = array(n + 1, Node(0, 0, 0, 0))
+
+fn pull(u: int) writes t:
+    t[u].size = t[t[u].l].size + 1 + t[t[u].r].size
+
+# 输入根不相交，a 的序列排在 b 之前；返回后不得把旧根当作独立树。
+fn merge(a: int, b: int) -> int writes t:
+    if a == 0:
+        return b
+    if b == 0:
+        return a
+    if t[a].priority >= t[b].priority:
+        t[a].r = merge(t[a].r, b)
+        pull(a)
+        return a
+    t[b].l = merge(a, t[b].l)
+    pull(b)
+    return b
+
+var root = 0
+for i in 1 ..< n + 1:
+    read p
+    t[i] = Node(0, 0, 1, p)
+    root = merge(root, i)
+print root
+for i in 1 ..< n + 1:
+    print t[i].l, t[i].r, t[i].size

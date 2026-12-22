@@ -1,0 +1,10 @@
+# 每件物品可用任意次。这里有意读取本轮已经更新的 dp。
+read n, cap
+require cap >= 0
+var dp = array(cap + 1, i64(0))
+repeat n:
+    read w, v: i64
+    require w > 0
+    for c in w ..< cap + 1:
+        dp[c] = max(dp[c], dp[c-w] + v)
+print dp[cap]

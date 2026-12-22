@@ -1,0 +1,16 @@
+# Library Checker / Queue Operate All Composite.
+import nitori.queue as ds
+import contest.affine as af
+
+var queue = ds.FoldQueue(af.identity(), af.join)
+read q
+repeat q:
+    read op
+    if op == 0:
+        read a: af.F, b: af.F
+        queue.push(af.Map(a, b))
+    elif op == 1:
+        queue.pop()
+    else:
+        read x: af.F
+        print af.evalAt(queue.fold(), x)

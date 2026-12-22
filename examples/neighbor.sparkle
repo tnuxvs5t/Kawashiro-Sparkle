@@ -1,0 +1,13 @@
+# 第一轮只读右侧，能原地升序；第二轮读两侧，显式保留快照。
+read n
+require n > 0
+var a = array(n, i64(0))
+for j in 0 ..< n:
+    read x: i64
+    a[j] = x
+step a[i in 0 ..< n-1] = a[i] + a[i+1]
+let prev = copy(a)
+for i in 1 ..< n-1:
+    a[i] = prev[i-1] + prev[i+1]
+for v in a:
+    print v

@@ -1,0 +1,20 @@
+# Library Checker / Longest Increasing Subsequence. Output positions, not values.
+read n, a[n]
+var tails = vec(int)
+var rank = array(n, 0)
+for i in 0 ..< n:
+    let k = lower_bound(tails, a[i])
+    rank[i] = k
+    if k == len(tails):
+        tails.push(a[i])
+    else:
+        tails[k] = a[i]
+
+var answer = vec(int)
+var want = len(tails) - 1
+for i in rev 0 ..< n where rank[i] == want:
+    answer.push(i)
+    want -= 1
+answer.reverse()
+print len(answer)
+print answer

@@ -1,0 +1,84 @@
+import .layout
+
+# compose(newer, older) applies older first. act sees the actual covered width.
+pub component Lazy[T, F](values: T[], unit: T, join: fn(T, T) -> T, identity: F, act: fn(F, T, int) -> T, compose: fn(F, F) -> F):
+    let n = len(values)
+    let base = layout.capacity(n)
+    var data = array(2*base, unit)
+    var tag = array(base, identity)
+    var dirty = array(base, false)
+    for i in 0 ..< n:
+        data[base+i] = values[i]
+    for h in rev 1 ..< base:
+        data[h] = join(data[2*h], data[2*h+1])
+
+    fn pull(h: int) writes data:
+        data[h] = join(data[2*h], data[2*h+1])
+
+    fn put(h: int, width: int, f: F) writes data, tag, dirty:
+        data[h] = act(f, data[h], width)
+        if h < base:
+            tag[h] = compose(f, tag[h]) if dirty[h] else f
+            dirty[h] = true
+
+    fn push(h: int, width: int) writes data, tag, dirty:
+        if dirty[h]:
+            put(h*2, width >> 1, tag[h])
+            put(h*2+1, width >> 1, tag[h])
+            dirty[h] = false
+
+    fn update(h: int, l: int, r: int, a: int, b: int, f: F) writes data, tag, dirty:
+        if a <= l and r <= b:
+            put(h, r-l, f)
+            return
+        push(h, r-l)
+        let m = (l+r) >> 1
+        if a < m:
+            update(h*2, l, m, a, b, f)
+        if m < b:
+            update(h*2+1, m, r, a, b, f)
+        pull(h)
+
+    pub fn apply(left: int, right: int, f: F) writes data, tag, dirty:
+        require 0 <= left and left <= right and right <= n
+        if left < right:
+            update(1, 0, base, left, right, f)
+
+    fn replace(h: int, l: int, r: int, i: int, x: T) writes data, tag, dirty:
+        if r-l == 1:
+            data[h] = x
+            return
+        push(h, r-l)
+        let m = (l+r) >> 1
+        if i < m:
+            replace(2*h, l, m, i, x)
+        else:
+            replace(2*h+1, m, r, i, x)
+        pull(h)
+
+    pub fn set(i: int, x: T) writes data, tag, dirty:
+        require 0 <= i and i < n
+        replace(1, 0, base, i, x)
+
+    # Complete nodes already include their own tag. On partial reads, the
+    # missing ancestor action is newer and applies to just [a,b).
+    fn query(h: int, l: int, r: int, a: int, b: int) -> T:
+        if l == a and r == b:
+            return data[h]
+        let m = (l+r) >> 1
+        var value = unit
+        if b <= m:
+            value = query(h*2, l, m, a, b)
+        elif m <= a:
+            value = query(h*2+1, m, r, a, b)
+        else:
+            value = join(query(h*2, l, m, a, m), query(h*2+1, m, r, m, b))
+        if dirty[h]:
+            return act(tag[h], value, b-a)
+        return value
+
+    pub fn fold(left: int, right: int) -> T:
+        require 0 <= left and left <= right and right <= n
+        if left == right:
+            return unit
+        return query(1, 0, base, left, right)
